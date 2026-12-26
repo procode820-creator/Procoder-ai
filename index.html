@@ -1,0 +1,423 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080b12">
+  <meta name="description" content="ProCode AI - Your personal AI coding assistant">
+  <title>ProCode AI</title>
+
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="style.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+</head>
+
+<body>
+
+<div class="app">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+
+    <a class="brand" href="#" data-page="chat">
+      <span class="logo">&lt;/&gt;</span>
+      ProCode <b>AI</b>
+    </a>
+
+    <button id="newChat" class="new-chat">＋ New Chat</button>
+
+    <nav>
+      <button class="nav active" data-page="chat">✦ AI Chat</button>
+      <button class="nav" data-page="features">⚡ Features</button>
+      <button class="nav" data-page="subscription">♛ Subscription</button>
+      <button class="nav" data-page="settings">⚙ Settings</button>
+      <button class="nav" data-page="contact">✉ Contact Owner</button>
+    </nav>
+
+    <h4>RECENT CHATS</h4>
+    <div id="history"></div>
+
+    <div class="owner">
+      🟢 ProCode
+      <small>App Owner</small>
+    </div>
+
+  </aside>
+
+  <!-- MAIN -->
+  <main>
+
+    <header>
+      <button id="menu" aria-label="Open menu">☰</button>
+      <strong id="pageTitle">AI Chat</strong>
+      <button id="theme">☀ Light Mode</button>
+    </header>
+
+    <!-- CHAT PAGE -->
+    <section id="chat" class="page active">
+
+      <div id="welcome" class="welcome">
+
+        <span class="tag">YOUR PERSONAL AI CODING ASSISTANT</span>
+
+        <h1>
+          Build. Code. Create<br>
+          <span>with ProCode AI</span>
+        </h1>
+
+        <p>
+          Build websites, create apps, fix bugs and learn programming with AI.
+        </p>
+
+        <div class="prompts">
+          <button data-prompt="Build a modern responsive website using HTML, CSS and JavaScript.">
+            ⌘ Build a website
+          </button>
+
+          <button data-prompt="Help me debug and fix my code.">
+            ⚒ Fix my code
+          </button>
+
+          <button data-prompt="Explain Python programming with examples.">
+            🐍 Explain Python
+          </button>
+
+          <button data-prompt="Create an interactive browser game using HTML, CSS and JavaScript.">
+            🎮 Create a game
+          </button>
+        </div>
+
+        <button class="primary" id="start">
+          Start Coding →
+        </button>
+
+      </div>
+
+      <!-- CHAT BOX -->
+      <div id="chatBox" hidden>
+
+        <div id="messages"></div>
+
+        <div id="typing" hidden>
+          ProCode AI is thinking...
+        </div>
+
+        <form id="chatForm">
+
+          <textarea
+            id="userInput"
+            placeholder="Message ProCode AI..."
+            rows="2"
+            required
+          ></textarea>
+
+          <div class="input-bottom">
+            <span id="usage">0 / 20 messages</span>
+
+            <button class="primary" id="send" type="submit">
+              ➤ Send
+            </button>
+          </div>
+
+        </form>
+
+        <small class="disclaimer">
+          AI can make mistakes. Review generated code before use.
+        </small>
+
+      </div>
+
+    </section>
+
+    <!-- FEATURES PAGE -->
+    <section id="features" class="page">
+
+      <h1>Powerful <span>Features</span></h1>
+
+      <div class="grid">
+
+        <article>
+          ⌘
+          <h3>Code Generation</h3>
+          <p>Generate HTML, CSS, JavaScript and Python.</p>
+        </article>
+
+        <article>
+          ⚒
+          <h3>Smart Debugging</h3>
+          <p>Find and fix programming errors.</p>
+        </article>
+
+        <article>
+          ⚡
+          <h3>Website Building</h3>
+          <p>Create modern responsive websites.</p>
+        </article>
+
+        <article>
+          🎮
+          <h3>Game Development</h3>
+          <p>Build interactive browser games.</p>
+        </article>
+
+        <article>
+          📚
+          <h3>Learn Programming</h3>
+          <p>Understand code with simple explanations.</p>
+        </article>
+
+        <article>
+          💡
+          <h3>Creative Ideas</h3>
+          <p>Turn ideas into real projects.</p>
+        </article>
+
+      </div>
+
+      <button class="primary" data-page="chat">
+        Start Coding →
+      </button>
+
+    </section>
+
+    <!-- SUBSCRIPTION PAGE -->
+    <section id="subscription" class="page">
+
+      <h1>Choose Your <span>Plan</span></h1>
+
+      <p>Upgrade your coding experience.</p>
+
+      <div class="usage-card">
+
+        <h3 id="currentPlan">Free Trial</h3>
+
+        <p id="usageDetail">20 free messages</p>
+
+        <progress id="progress" value="0" max="20"></progress>
+
+      </div>
+
+      <div class="grid plans">
+
+        <article>
+          <h2>Free Trial</h2>
+          <h1>$0</h1>
+          <p>20 free messages</p>
+          <button disabled>Current Plan</button>
+        </article>
+
+        <article>
+          <h2>Weekly Plan</h2>
+          <h1>$1</h1>
+          <p>7 days access</p>
+          <button class="primary" data-plan="Weekly Plan">
+            Choose Weekly
+          </button>
+        </article>
+
+        <article>
+          <h2>Monthly Plan</h2>
+          <h1>$3</h1>
+          <p>30 days access</p>
+          <button class="primary" data-plan="Monthly Plan">
+            Choose Monthly
+          </button>
+        </article>
+
+      </div>
+
+      <p>Payment method: <b>EcoCash ONLY</b></p>
+
+    </section>
+
+    <!-- SETTINGS PAGE -->
+    <section id="settings" class="page">
+
+      <h1>App <span>Settings</span></h1>
+
+      <article>
+
+        <h3>🔑 Gemini API Key</h3>
+
+        <p>Paste your API Key here.</p>
+
+        <div class="api-row">
+
+          <input
+            id="apiKey"
+            type="password"
+            placeholder="Paste your Gemini API key"
+            autocomplete="off"
+          >
+
+          <button id="showKey" type="button">Show</button>
+
+        </div>
+
+        <button class="primary" id="saveKey" type="button">
+          Save API Key
+        </button>
+
+        <button id="removeKey" type="button">
+          Remove Key
+        </button>
+
+        <p id="apiStatus">No API key configured</p>
+
+      </article>
+
+      <article>
+
+        <h3>🎨 Appearance</h3>
+
+        <button id="settingsTheme" type="button">
+          Toggle Dark / Light Mode
+        </button>
+
+      </article>
+
+      <article>
+
+        <h3>💾 Chat History</h3>
+
+        <button id="clearHistory" type="button">
+          Clear All Chats
+        </button>
+
+      </article>
+
+    </section>
+
+    <!-- CONTACT PAGE -->
+    <section id="contact" class="page">
+
+      <div class="contact">
+
+        <div class="logo big">&lt;/&gt;</div>
+
+        <h1>Meet <span>ProCode</span></h1>
+
+        <p>Creator and owner of ProCode AI.</p>
+
+        <article>
+          <b>OWNER</b>
+          <p>ProCode</p>
+        </article>
+
+        <article>
+          <b>WHATSAPP</b>
+          <p>+263 781 728 008</p>
+        </article>
+
+        <a
+          class="primary link"
+          href="https://wa.me/263781728008"
+          target="_blank"
+          rel="noopener"
+        >
+          Contact Owner on WhatsApp
+        </a>
+
+        <a
+          class="secondary link"
+          href="https://whatsapp.com/channel/0029VbEhjGyDZ4LixZWP4d1e"
+          target="_blank"
+          rel="noopener"
+        >
+          Follow AI CODER Channel for Updates
+        </a>
+
+      </div>
+
+    </section>
+
+    <footer>
+      © <span id="currentYear">2026</span> ProCode AI · Created by ProCode
+    </footer>
+
+  </main>
+
+</div>
+
+<!-- PAYMENT POPUP -->
+<div id="paymentModal" class="modal" hidden>
+
+  <div class="modal-card">
+
+    <button id="closeModal" class="close" aria-label="Close">
+      ×
+    </button>
+
+    <h2>♛ Subscribe to ProCode AI</h2>
+
+    <p id="paymentMessage">
+      Choose a plan to continue chatting.
+    </p>
+
+    <select id="paymentPlan">
+
+      <option value="Weekly Plan">
+        Weekly - $1 USD
+      </option>
+
+      <option value="Monthly Plan">
+        Monthly - $3 USD
+      </option>
+
+    </select>
+
+    <h3>EcoCash ONLY</h3>
+
+    <p>
+      Send payment to EcoCash number:
+      <b>263781728008</b>,
+      Name: <b>ProCode</b>.
+      After paying, send screenshot on WhatsApp to activate.
+    </p>
+
+    <button id="copyNumber" type="button">
+      Copy EcoCash Number
+    </button>
+
+    <a
+      class="primary link"
+      href="https://wa.me/263781728008"
+      target="_blank"
+      rel="noopener"
+    >
+      Send Screenshot on WhatsApp
+    </a>
+
+    <small>
+      Subscription activates after owner verification.
+    </small>
+
+  </div>
+
+</div>
+
+<!-- NOTIFICATION -->
+<div id="toast" class="toast" role="status"></div>
+
+<!-- PRISM CODE HIGHLIGHTING -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-css.min.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+
+<!-- MAIN JAVASCRIPT -->
+<script src="script.js"></script>
+
+</body>
+</html>

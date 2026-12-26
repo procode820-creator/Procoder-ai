@@ -6,7 +6,7 @@ const KEY = "procode_api";
 const CHATS = "procode_chats";
 const COUNT = "procode_count";
 const PLAN = "procode_plan";
-const MODEL = "gemini-2.5-flash";
+const MODEL = "gemini-3.5-flash-lite";
 const API_URL = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`;
 
 const SYSTEM =
